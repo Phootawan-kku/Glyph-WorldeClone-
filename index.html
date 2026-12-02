@@ -43,6 +43,10 @@
     <h1>Glyph</h1>
   </div>
   <div class="header-icons">
+    <button class="icon-btn acct-btn" id="acct-btn" title="Log in or create account" aria-label="Log in or create account">
+      <svg class="acct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      <span class="acct-initial" id="acct-btn-label"></span>
+    </button>
     <button class="coin-btn" id="coin-btn" title="Coins &amp; keyboard themes" aria-label="Open the theme shop">
       <svg class="coin-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e2a83f" stroke="#a97e34" stroke-width="1.5"/><circle cx="12" cy="12" r="6.8" fill="none" stroke="#a97e34" stroke-width="1" opacity=".7"/><text x="12" y="16" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Georgia,serif" fill="#7a5412">G</text></svg>
       <span id="coin-bal">0</span>
@@ -149,6 +153,16 @@
   </div>
 </div>
 
+<!-- Account modal -->
+<div class="overlay" id="acct-overlay">
+  <div class="modal acct-modal">
+    <button class="modal-close" id="acct-close" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div id="acct-body"></div>
+  </div>
+</div>
+
 <!-- Theme shop modal -->
 <div class="overlay" id="shop-overlay">
   <div class="modal shop-modal">
@@ -207,6 +221,9 @@
   </div>
 </div>
 
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="auth.js"></script>
 <script src="script.js"></script>
 <script>
 if ('serviceWorker' in navigator) {

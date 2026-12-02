@@ -3,12 +3,14 @@
    - Same-origin files: network-first (always fresh when online), cache fallback offline.
    - Google Fonts: stale-while-revalidate so type still renders offline after first visit.
    Bump CACHE_VERSION on each deploy that changes the shell to clear old caches. */
-var CACHE_VERSION = 'glyph-v2';
+var CACHE_VERSION = 'glyph-v5';
 var SHELL = [
   './',
   'index.html',
   'style.css',
   'script.js',
+  'auth.js',
+  'config.js',
   'manifest.webmanifest',
   'icons/icon.svg',
   'icons/icon-192.png',
@@ -38,7 +40,7 @@ self.addEventListener('fetch', function(e){
   var url = new URL(req.url);
 
   // Fonts: stale-while-revalidate
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com'){
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com' || url.hostname === 'cdn.jsdelivr.net'){
     e.respondWith(
       caches.open(CACHE_VERSION).then(function(cache){
         return cache.match(req).then(function(hit){
