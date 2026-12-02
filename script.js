@@ -495,6 +495,13 @@
     kb.setAttribute('data-kbtheme', t.id);
     if (t.type === 'img') kb.setAttribute('data-kbimg', '');
     else kb.removeAttribute('data-kbimg');
+    // artwork themes also change the page background (see the [data-bg] rules in style.css)
+    var root = document.documentElement;
+    if (t.type === 'img'){ root.setAttribute('data-bg', t.id); }
+    else { root.removeAttribute('data-bg'); }
+    try{ // un-prefixed key on purpose: read by the tiny script in <head> to avoid a flash on load
+      if (t.type === 'img') localStorage.setItem('kbbg', t.id); else localStorage.removeItem('kbbg');
+    }catch(e){}
   }
   applyKbTheme();
   updateCoinUI(false);

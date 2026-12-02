@@ -25,6 +25,7 @@
 <meta name="twitter:image" content="https://glyph-worlde.vercel.app/icons/og-image.png">
 <script>
 /* Apply saved theme before first paint to avoid a flash */
+(function(){try{var b=localStorage.getItem('kbbg');if(/^[a-z]+$/.test(b||'')){document.documentElement.setAttribute('data-bg',b);}}catch(e){}})();
 (function(){try{var t=localStorage.getItem('glyph_theme_v1');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

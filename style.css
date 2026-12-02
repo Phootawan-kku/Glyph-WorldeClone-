@@ -971,3 +971,38 @@
   .acct-sync{ font-family: var(--font-mono); font-size:11px; color: var(--paper-dim); margin: -6px 0 12px; min-height:14px; }
   .acct-modal .share-btn{ margin-bottom:8px; }
   .acct-modal .acct-field input[type=email]{ text-transform:none; }
+
+
+  /* ================= Theme backgrounds =================
+     Artwork keyboard themes also set the page background. The art is dark, so the dark palette is
+     forced while one is active (this beats the light-mode rules above because it comes later). */
+  :root[data-bg]{
+    color-scheme: dark;
+    --ink:#0d0f14; --ink-2:#151821; --panel:#161a24; --panel-border:rgba(255,255,255,0.18);
+    --paper:#f2e6d3; --paper-dim:#cdb89e; --gold-dim:#a97e34;
+  }
+  :root[data-bg] body{ background: #0d0f14; }
+  :root[data-bg] body::before{
+    content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-size: cover; background-position: center; background-repeat:no-repeat;
+  }
+  :root[data-bg="forest"]  body::before{ background-image: linear-gradient(rgba(4,10,8,.35), rgba(4,10,8,.6)),  url("themes/forest/bg.webp"); }
+  :root[data-bg="frost"]   body::before{ background-image: linear-gradient(rgba(4,10,16,.35), rgba(4,10,16,.6)), url("themes/frost/bg.webp"); }
+  :root[data-bg="galaxy"]  body::before{ background-image: linear-gradient(rgba(6,4,14,.25), rgba(6,4,14,.5)),   url("themes/galaxy/bg.webp"); }
+  :root[data-bg="inferno"] body::before{ background-image: linear-gradient(rgba(10,4,2,.35), rgba(10,4,2,.6)),   url("themes/inferno/bg.webp"); }
+  :root[data-bg="ocean"]   body::before{ background-image: linear-gradient(rgba(2,8,14,.2), rgba(2,8,14,.45)),   url("themes/ocean/bg.webp"); }
+  :root[data-bg] header{ border-bottom-color: rgba(255,255,255,0.14); }
+  :root[data-bg] .tile:not(.correct):not(.present):not(.absent){
+    background: rgba(6,8,14,0.38); border-color: rgba(255,255,255,0.3);
+  }
+  :root[data-bg] .tile.filled:not(.correct):not(.present):not(.absent){ border-color: rgba(255,255,255,0.6); }
+  :root[data-bg] .modal{ background: rgba(18,21,30,0.94); }
+
+  /* shop previews show the theme's backdrop (small thumbnails, loaded only when the shop is open) */
+  .kb-preview[data-kbtheme="forest"],  .kb-preview[data-kbtheme="frost"],  .kb-preview[data-kbtheme="galaxy"],
+  .kb-preview[data-kbtheme="inferno"], .kb-preview[data-kbtheme="ocean"]{ background-size: cover; background-position:center; }
+  .kb-preview[data-kbtheme="forest"]{  background-image: linear-gradient(rgba(4,10,8,.3), rgba(4,10,8,.5)),  url("themes/forest/bg-thumb.webp"); }
+  .kb-preview[data-kbtheme="frost"]{   background-image: linear-gradient(rgba(4,10,16,.3), rgba(4,10,16,.5)), url("themes/frost/bg-thumb.webp"); }
+  .kb-preview[data-kbtheme="galaxy"]{  background-image: linear-gradient(rgba(6,4,14,.2), rgba(6,4,14,.4)),   url("themes/galaxy/bg-thumb.webp"); }
+  .kb-preview[data-kbtheme="inferno"]{ background-image: linear-gradient(rgba(10,4,2,.3), rgba(10,4,2,.5)),   url("themes/inferno/bg-thumb.webp"); }
+  .kb-preview[data-kbtheme="ocean"]{   background-image: linear-gradient(rgba(2,8,14,.2), rgba(2,8,14,.4)),   url("themes/ocean/bg-thumb.webp"); }
