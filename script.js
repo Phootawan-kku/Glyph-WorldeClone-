@@ -400,8 +400,11 @@
     { id:'classic', name:'Classic',    type:'css', price:0,   desc:'The original Glyph keys.' },
     { id:'royal',   name:'Royal Gold', type:'css', price:120, desc:'Polished gold keys fit for a champion.' },
     { id:'mint',    name:'Neon Mint',  type:'css', price:150, desc:'Cool glass keys with a mint glow.' },
+    { id:'ocean',   name:'Ocean',      type:'img', price:350, desc:'Deep-water glass with glowing white letters.' },
+    { id:'frost',   name:'Frost',      type:'img', price:400, desc:'Frozen crystal keys dusted with snowflakes.' },
     { id:'galaxy',  name:'Galaxy',     type:'img', price:400, desc:'Nebula keys with glowing cyan rims.' },
-    { id:'inferno', name:'Inferno',    type:'img', price:450, desc:'Every single key is on fire.' }
+    { id:'inferno', name:'Inferno',    type:'img', price:450, desc:'Every single key is on fire.' },
+    { id:'forest',  name:'Forest',     type:'img', price:500, desc:'Mossy burl-wood keys lit by glowing runes.' }
   ];
   function themeById(id){
     for (var i=0;i<KB_THEMES.length;i++){ if (KB_THEMES[i].id === id) return KB_THEMES[i]; }

@@ -861,6 +861,16 @@
   [data-kbtheme="inferno"]{ --kr:.93;  --kre:1.344; --krb:.945; }
   [data-kbtheme="inferno"] .krow .key[data-key="backspace"]{ flex:1; max-width:44px; }
 
+  /* newer artwork themes: wide keys keep the art's own proportions (--kh ≈ letter key height) */
+  [data-kbtheme="ocean"]{  --kr:.891; --kre:1.336; --krb:1.266; }
+  [data-kbtheme="frost"]{  --kr:.918; --kre:1.422; --krb:1.156; }
+  [data-kbtheme="forest"]{ --kr:.844; --kre:1.062; --krb:1.195; }
+  [data-kbtheme="ocean"] .krow .key.wide,
+  [data-kbtheme="frost"] .krow .key.wide,
+  [data-kbtheme="forest"] .krow .key.wide{ --kh:50px; }
+  [data-kbtheme="ocean"] .krow .key[data-key="enter"],  [data-kbtheme="frost"] .krow .key[data-key="enter"],  [data-kbtheme="forest"] .krow .key[data-key="enter"]{ max-width: calc(var(--kh,50px) * var(--kre)); }
+  [data-kbtheme="ocean"] .krow .key[data-key="backspace"], [data-kbtheme="frost"] .krow .key[data-key="backspace"], [data-kbtheme="forest"] .krow .key[data-key="backspace"]{ max-width: calc(var(--kh,50px) * var(--krb)); }
+
   [data-kbimg] .krow{ align-items:center; }
   [data-kbimg] .key{
     height:auto;
