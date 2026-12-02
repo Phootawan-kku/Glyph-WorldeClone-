@@ -155,7 +155,14 @@
       var e = need(); if (e) return Promise.reject(e);
       acting = true;
       if (importGuest && hasGuestData()) s(IMPORT_PENDING, '1'); else d(IMPORT_PENDING);
-      return client.auth.signUp({ email: email, password: pw, options: { data: { username: username } } })
+      return client.auth.signUp({
+        email: email,
+        password: pw,
+        options: {
+          data: { username: username },
+          emailRedirectTo: location.origin + location.pathname
+        }
+      })
         .then(function(r){ if (r.error) throw r.error; return { needsConfirm: !r.data.session }; });
     },
     signIn: function(email, pw){
@@ -168,6 +175,25 @@
       acting = true;
       var p = pushTimer ? push() : Promise.resolve();
       return p.then(function(){ return client.auth.signOut(); });
+    },
+    isCoinGrantAdmin: function(){
+      if (!client || !user) return Promise.resolve(false);
+      return client.rpc('is_coin_grant_admin').then(function(r){
+        if (r.error) throw r.error;
+        return r.data === true;
+      });
+    },
+    grantCoins: function(amount){
+      var e = need(); if (e) return Promise.reject(e);
+      if (!user) return Promise.reject(new Error('Log in to continue'));
+      var sync = (pushTimer || g(DIRTY + user.id)) ? push() : Promise.resolve();
+      return sync.then(function(){
+        if (g(DIRTY + user.id)) throw new Error('Your save could not sync. Reconnect and try again.');
+        return client.rpc('grant_owner_coins', { p_amount: amount });
+      }).then(function(r){
+        if (r.error) throw r.error;
+        return Number(r.data);
+      });
     },
     reset: function(email){
       var e = need(); if (e) return Promise.reject(e);
@@ -280,6 +306,11 @@
       '</div>' +
       '<div class="acct-sync" id="acct-sync">' + esc(statusText()) + '</div>' +
       '<button type="button" class="share-btn ghost" id="acct-syncnow">SYNC NOW</button>' +
+      '<div class="acct-forgot" id="acct-owner-grant" style="display:none;">' +
+        '<p><b>Owner coin grant</b></p>' +
+        '<label class="acct-field"><span>Coins to add (1–1,000,000)</span><input id="acct-grant-amount" type="number" min="1" max="1000000" step="1" inputmode="numeric"></label>' +
+        '<div class="acct-error" id="acct-grant-error" role="alert"></div>' +
+        '<button type="button" class="share-btn ghost" id="acct-grant-go">ADD COINS</button></div>' +
       '<button type="button" class="share-btn" id="acct-logout">LOG OUT</button>' +
       '<button type="button" class="acct-link danger" id="acct-delete-toggle">Delete this account…</button>' +
       '<div class="acct-forgot" id="acct-delete-box" style="display:none;">' +
@@ -287,6 +318,10 @@
         '<label class="acct-field"><input id="acct-del-confirm" autocomplete="off"></label>' +
         '<div class="acct-error" id="acct-error" role="alert"></div>' +
         '<button type="button" class="share-btn danger" id="acct-delete-go">DELETE ACCOUNT</button></div>';
+    A.isCoinGrantAdmin().then(function(isAdmin){
+      var controls = $('acct-owner-grant');
+      if (isAdmin && controls) controls.style.display = 'block';
+    }).catch(function(){});
   }
   function err(msg, ok){ var e = $('acct-error'); if (e){ e.textContent = msg || ''; e.classList.toggle('ok', !!ok); } }
   function busy(on){ var b = $('acct-submit') || $('acct-delete-go'); if (b){ b.disabled = on; b.style.opacity = on ? .6 : 1; } }
@@ -298,6 +333,23 @@
     if (t.dataset.tab){ render(t.dataset.tab); return; }
     if (t.id === 'acct-logout'){ A.signOut().then(function(){ location.reload(); }).catch(function(){ location.reload(); }); }
     else if (t.id === 'acct-syncnow'){ push(); }
+    else if (t.id === 'acct-grant-go'){
+      var amount = Number($('acct-grant-amount').value);
+      var feedback = $('acct-grant-error');
+      if (!Number.isSafeInteger(amount) || amount < 1 || amount > 1000000){
+        feedback.textContent = 'Enter a whole number from 1 to 1,000,000';
+        return;
+      }
+      feedback.textContent = '';
+      t.disabled = true;
+      A.grantCoins(amount).then(function(balance){
+        feedback.textContent = 'Added ' + amount.toLocaleString() + ' coins. New balance: ' + balance.toLocaleString() + '.';
+        setTimeout(function(){ location.reload(); }, 700);
+      }).catch(function(error){
+        feedback.textContent = errMsg(error);
+        t.disabled = false;
+      });
+    }
     else if (t.id === 'acct-delete-toggle'){ var b = $('acct-delete-box'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; }
     else if (t.id === 'acct-delete-go'){
       if ($('acct-del-confirm').value.trim() !== 'DELETE'){ err('Type DELETE to confirm'); return; }

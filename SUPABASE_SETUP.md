@@ -15,6 +15,15 @@ the foreign-key cascade.
 
 The source migration is also kept in `supabase/schema.sql`.
 
+## Owner coin grants
+
+The owner-grant functions use a private allowlist and the signed-in user's
+existing row-level access. Your account is allowlisted in the connected project.
+After deploying the updated app, sign in and open the account icon. Your profile
+will show an **Owner coin grant** section where you can add 1–1,000,000 coins.
+The server updates the cloud save, then the game reloads with the new balance.
+Regular players do not see the control and cannot grant coins.
+
 ## Finish the Auth dashboard settings
 
 In **Authentication → URL Configuration**:
