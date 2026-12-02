@@ -43,6 +43,10 @@
     <h1>Glyph</h1>
   </div>
   <div class="header-icons">
+    <button class="coin-btn" id="coin-btn" title="Coins &amp; keyboard themes" aria-label="Open the theme shop">
+      <svg class="coin-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e2a83f" stroke="#a97e34" stroke-width="1.5"/><circle cx="12" cy="12" r="6.8" fill="none" stroke="#a97e34" stroke-width="1" opacity=".7"/><text x="12" y="16" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Georgia,serif" fill="#7a5412">G</text></svg>
+      <span id="coin-bal">0</span>
+    </button>
     <button class="icon-btn" id="howto-btn" title="How to play" aria-label="How to play">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 .5c0 1.6-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none"/></svg>
     </button>
@@ -102,6 +106,7 @@
     <h2 id="result-title">—</h2>
     <p class="sub" id="result-sub"></p>
     <div class="answer-line" id="answer-line" style="display:none;"></div>
+    <div class="coin-reward" id="coin-reward" style="display:none;"></div>
     <div class="stats-label" id="stats-label">DAILY STATS</div>
     <div class="stats-row">
       <div class="stat"><div class="n" id="stat-played">0</div><div class="l">PLAYED</div></div>
@@ -135,11 +140,37 @@
     <p class="sub" id="cr-sub"></p>
     <div class="vs-row" id="cr-vs"></div>
     <div class="answer-line" id="cr-answer-line" style="display:none;"></div>
+    <div class="coin-reward" id="cr-coin-reward" style="display:none;"></div>
     <button class="share-btn" id="cr-share-btn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-3.9M8.6 13.5l6.8 3.9"/></svg>
       COPY CHALLENGE LINK
     </button>
     <button class="share-btn ghost" id="cr-again-btn">⚡ SEND A NEW CHALLENGE</button>
+  </div>
+</div>
+
+<!-- Theme shop modal -->
+<div class="overlay" id="shop-overlay">
+  <div class="modal shop-modal">
+    <button class="modal-close" id="shop-close" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2>Theme shop</h2>
+    <div class="shop-balance" id="shop-balance"></div>
+    <p class="sub">Spend coins on keyboard themes.</p>
+    <div id="shop-grid"></div>
+    <div class="earn-box">
+      <div class="stats-label">HOW TO EARN COINS</div>
+      <ul class="earn-list">
+        <li><span>Win a game</span><b>15 – 60</b></li>
+        <li><span>Daily puzzle bonus</span><b>+15</b></li>
+        <li><span>Daily streak bonus</span><b>up to +20</b></li>
+        <li><span>Hard mode</span><b>+50%</b></li>
+        <li><span>Casual wins pay</span><b>half</b></li>
+        <li><span>Beat a friend in a challenge</span><b>+30</b></li>
+        <li><span>Unlock an achievement</span><b>+25</b></li>
+      </ul>
+    </div>
   </div>
 </div>
 
@@ -171,6 +202,7 @@
     <div class="example"><div class="tile">V</div><div class="tile">A</div><div class="tile">G</div><div class="tile absent">U</div><div class="tile">E</div></div>
     <div class="ex-label"><b style="color:var(--paper-dim)">U</b> is not in the word at all.</div>
     <p><b>Hard mode:</b> any hint you reveal must be used in your next guess. Greens stay in place, yellows must appear somewhere. Switch it on before your first guess.</p>
+    <p><b>Coins:</b> every win earns coins. Spend them in the shop (the coin button at the top) to unlock new keyboard themes.</p>
     <p>A new word appears every day at midnight, your time.</p>
   </div>
 </div>

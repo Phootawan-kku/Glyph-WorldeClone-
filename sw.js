@@ -3,7 +3,7 @@
    - Same-origin files: network-first (always fresh when online), cache fallback offline.
    - Google Fonts: stale-while-revalidate so type still renders offline after first visit.
    Bump CACHE_VERSION on each deploy that changes the shell to clear old caches. */
-var CACHE_VERSION = 'glyph-v1';
+var CACHE_VERSION = 'glyph-v2';
 var SHELL = [
   './',
   'index.html',

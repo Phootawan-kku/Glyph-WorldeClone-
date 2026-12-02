@@ -389,6 +389,235 @@
     try{ localStorage.setItem(ACH_KEY, JSON.stringify(ach)); }catch(e){}
   }
 
+  // ---------------- Coins & keyboard themes ----------------
+  var COIN_KEY = 'glyph_coins_v1';
+  var ACH_REWARD = 25;
+  var REWARD_BY_TRIES = [60, 45, 35, 25, 20, 15]; // coins for solving in 1..6 tries
+  var COIN_SVG = '<svg class="coin-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e2a83f" stroke="#a97e34" stroke-width="1.5"/><circle cx="12" cy="12" r="6.8" fill="none" stroke="#a97e34" stroke-width="1" opacity=".7"/><text x="12" y="16" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Georgia,serif" fill="#7a5412">G</text></svg>';
+
+  // type 'css' = pure CSS theme, 'img' = per-key artwork in themes/<id>/<key>.webp
+  var KB_THEMES = [
+    { id:'classic', name:'Classic',    type:'css', price:0,   desc:'The original Glyph keys.' },
+    { id:'royal',   name:'Royal Gold', type:'css', price:120, desc:'Polished gold keys fit for a champion.' },
+    { id:'mint',    name:'Neon Mint',  type:'css', price:150, desc:'Cool glass keys with a mint glow.' },
+    { id:'galaxy',  name:'Galaxy',     type:'img', price:400, desc:'Nebula keys with glowing cyan rims.' },
+    { id:'inferno', name:'Inferno',    type:'img', price:450, desc:'Every single key is on fire.' }
+  ];
+  function themeById(id){
+    for (var i=0;i<KB_THEMES.length;i++){ if (KB_THEMES[i].id === id) return KB_THEMES[i]; }
+    return KB_THEMES[0];
+  }
+
+  // artwork rules are generated here so only the equipped theme's images are ever downloaded
+  (function injectThemeArt(){
+    var keys = 'abcdefghijklmnopqrstuvwxyz'.split('').concat(['enter','backspace']);
+    var css = '';
+    KB_THEMES.forEach(function(t){
+      if (t.type !== 'img') return;
+      keys.forEach(function(k){
+        css += '[data-kbtheme="'+t.id+'"] .key[data-key="'+k+'"]{background-image:url("themes/'+t.id+'/'+k+'.webp");}\n';
+      });
+    });
+    var st = document.createElement('style');
+    st.textContent = css;
+    document.head.appendChild(st);
+  })();
+
+  // screen-reader names, since image themes hide the key text
+  Object.keys(keyEls).forEach(function(k){
+    keyEls[k].setAttribute('aria-label', k === 'enter' ? 'Enter' : k === 'backspace' ? 'Backspace' : k.toUpperCase());
+  });
+
+  function loadCoinStore(){
+    try{
+      var raw = localStorage.getItem(COIN_KEY);
+      if (raw){
+        var s = JSON.parse(raw);
+        if (s && typeof s === 'object'){
+          var owned = (s.owned && typeof s.owned === 'object') ? s.owned : {};
+          var clean = { classic: 1 };
+          KB_THEMES.forEach(function(t){ if (owned[t.id]) clean[t.id] = 1; });
+          var eq = (typeof s.equipped === 'string' && clean[s.equipped]) ? s.equipped : 'classic';
+          var coins = Math.max(0, Math.floor(Number(s.coins) || 0));
+          var life = Math.max(coins, Math.floor(Number(s.lifetime) || 0));
+          return { coins: coins, lifetime: life, owned: clean, equipped: eq };
+        }
+      }
+    }catch(e){}
+    // first run: starter coins, plus credit for achievements that were already unlocked
+    var start = 50 + Object.keys(ach.unlocked || {}).length * ACH_REWARD;
+    return { coins: start, lifetime: start, owned: { classic: 1 }, equipped: 'classic' };
+  }
+  var coinStore = loadCoinStore();
+  function saveCoinStore(){
+    try{ localStorage.setItem(COIN_KEY, JSON.stringify(coinStore)); }catch(e){}
+  }
+  saveCoinStore();
+
+  var coinBalEl = document.getElementById('coin-bal');
+  var coinBtnEl = document.getElementById('coin-btn');
+  function updateCoinUI(bump){
+    coinBalEl.textContent = coinStore.coins >= 10000 ? (Math.floor(coinStore.coins / 100) / 10) + 'k' : coinStore.coins.toLocaleString();
+    if (bump){
+      coinBtnEl.classList.remove('bump');
+      void coinBtnEl.offsetWidth; // restart the animation
+      coinBtnEl.classList.add('bump');
+    }
+    var sb = document.getElementById('shop-balance');
+    if (sb) sb.innerHTML = COIN_SVG + '<span>' + coinStore.coins.toLocaleString() + '</span>';
+  }
+  function awardCoins(n, quiet){
+    if (!(n > 0)) return;
+    coinStore.coins += n;
+    coinStore.lifetime += n;
+    saveCoinStore();
+    updateCoinUI(!quiet);
+  }
+  function playCoinSound(){
+    playTone(988, 0, 0.08, { type:'square', gain:0.035 });
+    playTone(1318.5, 0.07, 0.2, { type:'square', gain:0.035 });
+  }
+  function coinToast(n){
+    var wrap = document.getElementById('toast-wrap');
+    var el = document.createElement('div');
+    el.className = 'toast coin-toast';
+    el.innerHTML = COIN_SVG + '<span>+' + n + ' coins</span>';
+    wrap.appendChild(el);
+    playCoinSound();
+    setTimeout(function(){ el.remove(); }, 2300);
+  }
+
+  function applyKbTheme(){
+    var t = themeById(coinStore.equipped);
+    kb.setAttribute('data-kbtheme', t.id);
+    if (t.type === 'img') kb.setAttribute('data-kbimg', '');
+    else kb.removeAttribute('data-kbimg');
+  }
+  applyKbTheme();
+  updateCoinUI(false);
+
+  // ----- rewards for finishing a game -----
+  function calcReward(info){
+    var parts = [], total = 0;
+    function add(label, amt){ if (amt > 0){ parts.push({ label: label, amt: amt }); total += amt; } }
+    if (info.won){
+      var tries = info.tries || 6;
+      var base = REWARD_BY_TRIES[tries-1] || 15;
+      if (info.mode === 'casual') base = Math.max(5, Math.round(base / 2));
+      add('Solved in ' + tries + (tries === 1 ? ' try' : ' tries') + (info.mode === 'casual' ? ' (casual)' : ''), base);
+      if (info.hard) add('Hard mode', Math.round(base * 0.5));
+      if (info.mode === 'daily'){
+        add('Daily puzzle', 15);
+        var streak = dailyStats.streak || 0;
+        if (streak >= 2) add(streak + '-day streak', Math.min(streak, 10) * 2);
+      }
+      if (info.mode === 'challenge'){
+        if (info.timeSec != null && info.timeSec < 60) add('Quick solve', 10);
+        if (info.outcome === 'me') add('Beat your friend', 30);
+      }
+    } else if (info.mode !== 'challenge'){
+      add('Nice effort', 3);
+    }
+    return { total: total, parts: parts, forChallenge: info.mode === 'challenge' };
+  }
+
+  var pendingReward = null;
+  function grantGameReward(info){
+    var r = calcReward(info);
+    if (!r.total) { pendingReward = null; return; }
+    awardCoins(r.total, true);
+    pendingReward = r;
+    setTimeout(function(){ updateCoinUI(true); coinToast(r.total); }, 650);
+  }
+  function showPendingReward(elId, forChallenge){
+    var el = document.getElementById(elId);
+    if (!pendingReward || pendingReward.forChallenge !== forChallenge){ el.style.display = 'none'; return; }
+    var r = pendingReward;
+    pendingReward = null;
+    el.innerHTML =
+      '<div class="coin-reward-head">' + COIN_SVG + '<span>+' + r.total + ' coins</span></div>' +
+      '<div class="coin-reward-lines">' + r.parts.map(function(p){
+        return '<div><span>' + escapeHtml(p.label) + '</span><b>+' + p.amt + '</b></div>';
+      }).join('') + '</div>' +
+      '<button type="button" class="coin-reward-shop" data-open-shop="1">Spend coins in the theme shop →</button>';
+    el.style.display = 'block';
+  }
+
+  // ----- shop -----
+  var shopOverlay = document.getElementById('shop-overlay');
+  var shopGrid = document.getElementById('shop-grid');
+
+  function previewHtml(t){
+    var seq = [['g','correct'], ['l','present'], ['y','absent'], ['p',''], ['h','']];
+    return '<div class="kb-preview" data-kbtheme="' + t.id + '"' + (t.type === 'img' ? ' data-kbimg' : '') + '>' +
+      seq.map(function(k){
+        return '<span class="key pv ' + k[1] + '" data-key="' + k[0] + '">' + k[0] + '</span>';
+      }).join('') + '</div>';
+  }
+  function renderShop(){
+    updateCoinUI(false);
+    shopGrid.innerHTML = KB_THEMES.map(function(t){
+      var owned = !!coinStore.owned[t.id];
+      var equipped = coinStore.equipped === t.id;
+      var btn;
+      if (equipped) btn = '<button class="theme-btn on" disabled>Equipped</button>';
+      else if (owned) btn = '<button class="theme-btn equip" data-act="equip" data-id="' + t.id + '">Equip</button>';
+      else {
+        var poor = coinStore.coins < t.price;
+        btn = '<button class="theme-btn buy' + (poor ? ' poor' : '') + '" data-act="buy" data-id="' + t.id + '">' +
+          COIN_SVG + '<span>' + t.price + '</span></button>';
+      }
+      return '<div class="theme-card' + (equipped ? ' equipped' : '') + '">' +
+        previewHtml(t) +
+        '<div class="theme-row"><div class="theme-info"><div class="theme-name">' + t.name + '</div>' +
+        '<div class="theme-desc">' + t.desc + '</div></div>' + btn + '</div></div>';
+    }).join('');
+  }
+  function openShop(){
+    renderShop();
+    shopOverlay.classList.add('open');
+  }
+  function buyTheme(id){
+    var t = themeById(id);
+    if (coinStore.owned[t.id]) return;
+    if (coinStore.coins < t.price){
+      toast('Need ' + (t.price - coinStore.coins) + ' more coins');
+      return;
+    }
+    coinStore.coins -= t.price;
+    coinStore.owned[t.id] = 1;
+    coinStore.equipped = t.id;
+    saveCoinStore();
+    applyKbTheme();
+    renderShop();
+    playAchievementSound();
+    toast(t.name + ' unlocked & equipped!');
+  }
+  function equipTheme(id){
+    var t = themeById(id);
+    if (!coinStore.owned[t.id]) return;
+    coinStore.equipped = t.id;
+    saveCoinStore();
+    applyKbTheme();
+    renderShop();
+  }
+  shopGrid.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-act]') : null;
+    if (!b) return;
+    if (b.dataset.act === 'buy') buyTheme(b.dataset.id);
+    else if (b.dataset.act === 'equip') equipTheme(b.dataset.id);
+  });
+  coinBtnEl.addEventListener('click', openShop);
+  document.getElementById('shop-close').addEventListener('click', function(){ shopOverlay.classList.remove('open'); });
+  shopOverlay.addEventListener('click', function(e){ if (e.target === shopOverlay) shopOverlay.classList.remove('open'); });
+  // "spend coins" shortcut inside the result modals
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-open-shop]') : null;
+    if (!b) return;
+    document.querySelectorAll('.overlay.open').forEach(function(o){ o.classList.remove('open'); });
+    openShop();
+  });
+
   // test(ctx): ctx describes the game that just ended (null during the silent startup sync)
   var ACHIEVEMENTS = [
     { id:'first_win',       icon:'🌱', title:'First Steps',   desc:'Win your first game.',
@@ -439,7 +668,7 @@
     var el = document.createElement('div');
     el.className = 'toast milestone achievement';
     el.innerHTML = '<span class="ach-toast-icon">'+a.icon+'</span>' +
-      '<span class="ach-toast-text"><span class="ach-toast-kicker">ACHIEVEMENT UNLOCKED</span>' +
+      '<span class="ach-toast-text"><span class="ach-toast-kicker">UNLOCKED · +'+ACH_REWARD+' COINS</span>' +
       '<span class="ach-toast-title">'+a.title+'</span></span>';
     wrap.appendChild(el);
     playAchievementSound();
@@ -456,7 +685,9 @@
     });
     if (newly.length){
       saveAchStore();
+      awardCoins(newly.length * ACH_REWARD, true); // silent sync and live unlocks both pay out
       if (!silent){
+        updateCoinUI(true);
         newly.forEach(function(a, i){
           setTimeout(function(){ achievementToast(a); }, 1000 + i*900);
         });
@@ -480,6 +711,7 @@
     }
     info.hour = new Date().getHours();
     saveAchStore();
+    grantGameReward(info);
     checkAchievements(info, false);
   }
 
@@ -759,6 +991,7 @@
       answerLine.style.display='none';
     }
 
+    showPendingReward('coin-reward', false);
     document.getElementById('stats-label').textContent = mode === 'daily' ? 'DAILY STATS' : 'CASUAL STATS';
     document.getElementById('stat-played').textContent = st2.played;
     document.getElementById('stat-pct').textContent = st2.played ? Math.round(100*st2.wins/st2.played) : 0;
@@ -1374,6 +1607,7 @@
     crAnswerLine.style.display = 'block';
     crAnswerLine.innerHTML = 'The word was <span class="word-caps">'+cs.answer.toUpperCase()+'</span>'+thaiBit;
 
+    showPendingReward('cr-coin-reward', true);
     document.getElementById('cr-share-btn').style.display = theirs ? 'none' : 'flex';
     document.getElementById('cr-again-btn').style.display = 'flex';
 

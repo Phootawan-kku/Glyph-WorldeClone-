@@ -720,3 +720,194 @@
   @media (display-mode: standalone){
     body{ padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
   }
+
+
+  /* ================= Coins ================= */
+  .coin-btn{
+    display:flex; align-items:center; gap:6px;
+    background: rgba(226,168,63,0.10);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    font-family: var(--font-mono); font-weight:700; font-size:13px;
+    padding: 4px 11px 4px 7px;
+    border-radius: 999px;
+    cursor:pointer;
+    margin-right: 4px;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .coin-btn:hover{ background: rgba(226,168,63,0.2); border-color: var(--gold); }
+  .coin-btn:focus-visible{ outline: 2px solid var(--gold); outline-offset: 2px; }
+  .coin-btn.bump{ animation: coin-bump .5s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes coin-bump{ 0%{ transform: scale(1); } 40%{ transform: scale(1.18); } 100%{ transform: scale(1); } }
+  :root[data-theme="light"] .coin-btn{ color: #7a5412; }
+  .coin-ico{ width:18px; height:18px; flex:none; display:inline-block; }
+
+  .toast.coin-toast{
+    display:flex; align-items:center; gap:8px;
+    background: linear-gradient(135deg, #f3c866, var(--gold));
+    color: #2a1a06; font-family: var(--font-display); font-weight:700; font-size:15px;
+    padding: 10px 18px; border-radius: 999px;
+    box-shadow: 0 8px 22px rgba(226,168,63,0.35), 0 4px 14px rgba(0,0,0,0.35);
+  }
+  .toast.coin-toast .coin-ico{ width:20px; height:20px; }
+
+  /* reward breakdown inside result modals */
+  .coin-reward{
+    border: 1px solid var(--gold-dim);
+    background: rgba(226,168,63,0.08);
+    border-radius: 12px;
+    padding: 12px 14px 10px;
+    margin: 0 0 18px;
+    text-align:left;
+    animation: pop .3s ease;
+  }
+  .coin-reward-head{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    font-family: var(--font-display); font-weight:700; font-size: 22px; color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .coin-reward-head .coin-ico{ width:24px; height:24px; }
+  .coin-reward-lines div{
+    display:flex; justify-content:space-between; gap:10px;
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--paper-dim);
+    padding: 3px 0; border-top: 1px dashed var(--panel-border);
+  }
+  .coin-reward-lines div:first-child{ border-top:none; }
+  .coin-reward-lines b{ color: var(--gold); }
+  .coin-reward-shop{
+    display:block; width:100%; margin-top:8px; background:none; border:none;
+    color: var(--gold); font-family: var(--font-mono); font-size: 11px; cursor:pointer; padding: 6px 0 2px;
+  }
+  .coin-reward-shop:hover{ text-decoration: underline; }
+
+  /* ================= Shop ================= */
+  .shop-modal{ width: min(440px, 100%); max-height: 88vh; overflow-y:auto; }
+  .shop-balance{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    font-family: var(--font-display); font-size: 32px; font-weight:700; color: var(--gold);
+    margin: 4px 0 2px;
+  }
+  .shop-balance .coin-ico{ width:30px; height:30px; }
+  .theme-card{
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: rgba(255,255,255,0.02);
+    text-align:left;
+  }
+  .theme-card.equipped{ border-color: var(--gold); background: rgba(226,168,63,0.07); }
+  .kb-preview{
+    display:flex; align-items:center; justify-content:center; gap:5px;
+    padding: 12px 6px; border-radius: 8px;
+    background: var(--ink); margin-bottom: 10px;
+  }
+  .kb-preview .key.pv{ flex:none; width: 40px; height: 46px; pointer-events:none; font-size:15px; }
+  .theme-row{ display:flex; align-items:center; gap:10px; }
+  .theme-info{ flex:1; min-width:0; }
+  .theme-name{ font-family: var(--font-display); font-weight:700; font-size:16px; color: var(--paper); }
+  .theme-desc{ font-family: var(--font-mono); font-size:10.5px; line-height:1.4; color: var(--paper-dim); margin-top:2px; }
+  .theme-btn{
+    flex:none; min-width: 92px;
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    font-family: var(--font-mono); font-weight:700; font-size:13px;
+    padding: 9px 12px; border-radius: 8px; cursor:pointer;
+    border: 1px solid var(--gold); background: var(--gold); color:#2a1a06;
+    transition: transform .06s ease, background .15s ease;
+  }
+  .theme-btn:active{ transform: scale(0.96); }
+  .theme-btn .coin-ico{ width:16px; height:16px; }
+  .theme-btn.poor{ background: transparent; color: var(--paper-dim); border-color: var(--panel-border); }
+  .theme-btn.equip{ background: transparent; color: var(--gold); }
+  .theme-btn.equip:hover{ background: rgba(226,168,63,0.1); }
+  .theme-btn.on{ background: transparent; color: var(--correct); border-color: var(--correct); cursor:default; }
+  .earn-box{ margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--panel-border); }
+  .earn-box .stats-label{ text-align:center; }
+  .earn-list{ list-style:none; margin:0; padding:0; }
+  .earn-list li{
+    display:flex; justify-content:space-between; gap:10px;
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--paper-dim);
+    padding: 5px 2px; border-bottom: 1px dashed var(--panel-border);
+  }
+  .earn-list li:last-child{ border-bottom:none; }
+  .earn-list b{ color: var(--gold); }
+
+  /* ================= Keyboard themes ================= */
+  /* --- Royal Gold (CSS only) --- */
+  [data-kbtheme="royal"] .key:not(.correct):not(.present):not(.absent){
+    background: linear-gradient(165deg, #f8e08f 0%, #d9a93a 52%, #9a6c1b 100%);
+    border-color: #fbeaa8; color: #2a1a06;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 2px 0 #6e4a10, 0 3px 8px rgba(0,0,0,0.35);
+    text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+  }
+  [data-kbtheme="royal"] .key.absent{ background:#3a2c14; border-color:#6e4a10; color:#b59556; opacity:.8; }
+  [data-kbtheme="royal"] .key.correct{ box-shadow: 0 0 0 2px #f8e08f; }
+  [data-kbtheme="royal"] .key.present{ box-shadow: 0 0 0 2px #fff3c4; }
+
+  /* --- Neon Mint (CSS only) --- */
+  [data-kbtheme="mint"] .key:not(.correct):not(.present):not(.absent){
+    background: linear-gradient(180deg, rgba(120,255,214,0.18), rgba(14,52,48,0.7));
+    border-color: #5dffd0; color: #c4ffee;
+    box-shadow: 0 0 10px rgba(93,255,208,0.35), inset 0 0 8px rgba(93,255,208,0.18);
+    text-shadow: 0 0 6px rgba(93,255,208,0.7);
+  }
+  [data-kbtheme="mint"] .key.absent{ background:#10201f; border-color:#244a45; color:#5f8d86; opacity:.8; }
+  [data-kbtheme="mint"] .key.correct{ box-shadow: 0 0 12px rgba(111,143,106,0.8); }
+
+  /* --- Artwork themes: Galaxy & Inferno ---
+     The letters are part of the art, so key text is hidden (but kept in the DOM for screen readers).
+     Correct / present / absent are shown with a tinted overlay on top of the art. */
+  [data-kbtheme="galaxy"]{  --kr:.914; --kre:1.25;  --krb:1.242; }
+  [data-kbtheme="inferno"]{ --kr:.93;  --kre:1.344; --krb:.945; }
+  [data-kbtheme="inferno"] .krow .key[data-key="backspace"]{ flex:1; max-width:44px; }
+
+  [data-kbimg] .krow{ align-items:center; }
+  [data-kbimg] .key{
+    height:auto;
+    aspect-ratio: var(--kr, .91);
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    border-color: transparent;
+    color: transparent;
+    text-shadow:none;
+    position: relative;
+    font-size: 0;
+  }
+  [data-kbimg] .key.wide{ aspect-ratio: var(--kre, 1.25); }
+  [data-kbimg] .key[data-key="backspace"]{ aspect-ratio: var(--krb, 1.25); }
+  [data-kbimg] .key svg{ display:none; }
+  [data-kbimg] .key:hover{ border-color: transparent; filter: brightness(1.18); }
+  [data-kbimg] .key.correct,
+  [data-kbimg] .key.present,
+  [data-kbimg] .key.absent{ background-color: transparent; border-color: transparent; color: transparent; }
+  [data-kbimg] .key.correct::after,
+  [data-kbimg] .key.present::after{
+    content:''; position:absolute; inset:4%; border-radius: 18%; pointer-events:none;
+  }
+  [data-kbimg] .key.correct::after{
+    background: rgba(70,170,90,0.5);
+    box-shadow: inset 0 0 0 2px #86e39a, 0 0 12px rgba(100,225,125,0.6);
+  }
+  [data-kbimg] .key.present::after{
+    background: rgba(235,170,35,0.45);
+    box-shadow: inset 0 0 0 2px #f6cc62, 0 0 12px rgba(245,190,70,0.55);
+  }
+  [data-kbimg] .key.absent{ opacity: .75; filter: grayscale(.9) brightness(.38); }
+  .kb-preview[data-kbimg] .key.pv{ height:auto; width: 40px; }
+  .kb-preview[data-kbimg] .key.pv.wide{ width: 56px; }
+
+  /* header must fit the coin pill on phones */
+  @media (max-width: 440px){
+    header{ padding: 14px 12px 8px; }
+    .brand{ gap:6px; }
+    .brand svg{ display:none; }
+    h1{ font-size: 24px; }
+    .header-icons{ gap:0; }
+    .icon-btn{ padding:5px; }
+    .icon-btn svg{ width:20px; height:20px; }
+    .coin-btn{ padding: 3px 9px 3px 5px; margin-right: 3px; font-size: 12px; gap:4px; }
+    .coin-ico{ width:16px; height:16px; }
+  }
+
