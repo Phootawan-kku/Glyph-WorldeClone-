@@ -866,12 +866,14 @@
   [data-kbtheme="frost"]{  --kr:.918; --kre:1.422; --krb:1.156; }
   [data-kbtheme="forest"]{ --kr:.844; --kre:1.062; --krb:1.195; }
   [data-kbtheme="mediaval"]{ --kr:.875; --kre:1.242; --krb:1.25; }
+  [data-kbtheme="japanese-garden"]{ --kr:.82; --kre:1.188; --krb:1.203; }
   [data-kbtheme="ocean"] .krow .key.wide,
   [data-kbtheme="frost"] .krow .key.wide,
   [data-kbtheme="forest"] .krow .key.wide,
-  [data-kbtheme="mediaval"] .krow .key.wide{ --kh:50px; }
-  [data-kbtheme="ocean"] .krow .key[data-key="enter"],  [data-kbtheme="frost"] .krow .key[data-key="enter"],  [data-kbtheme="forest"] .krow .key[data-key="enter"],  [data-kbtheme="mediaval"] .krow .key[data-key="enter"]{ max-width: calc(var(--kh,50px) * var(--kre)); }
-  [data-kbtheme="ocean"] .krow .key[data-key="backspace"], [data-kbtheme="frost"] .krow .key[data-key="backspace"], [data-kbtheme="forest"] .krow .key[data-key="backspace"], [data-kbtheme="mediaval"] .krow .key[data-key="backspace"]{ max-width: calc(var(--kh,50px) * var(--krb)); }
+  [data-kbtheme="mediaval"] .krow .key.wide,
+  [data-kbtheme="japanese-garden"] .krow .key.wide{ --kh:50px; }
+  [data-kbtheme="ocean"] .krow .key[data-key="enter"],  [data-kbtheme="frost"] .krow .key[data-key="enter"],  [data-kbtheme="forest"] .krow .key[data-key="enter"],  [data-kbtheme="mediaval"] .krow .key[data-key="enter"],  [data-kbtheme="japanese-garden"] .krow .key[data-key="enter"]{ max-width: calc(var(--kh,50px) * var(--kre)); }
+  [data-kbtheme="ocean"] .krow .key[data-key="backspace"], [data-kbtheme="frost"] .krow .key[data-key="backspace"], [data-kbtheme="forest"] .krow .key[data-key="backspace"], [data-kbtheme="mediaval"] .krow .key[data-key="backspace"], [data-kbtheme="japanese-garden"] .krow .key[data-key="backspace"]{ max-width: calc(var(--kh,50px) * var(--krb)); }
 
   [data-kbimg] .krow{ align-items:center; }
   [data-kbimg] .key{
@@ -993,6 +995,7 @@
   :root[data-bg="galaxy"]  body::before{ background-image: linear-gradient(rgba(6,4,14,.25), rgba(6,4,14,.5)),   url("themes/galaxy/bg.webp"); }
   :root[data-bg="inferno"] body::before{ background-image: linear-gradient(rgba(10,4,2,.35), rgba(10,4,2,.6)),   url("themes/inferno/bg.webp"); }
   :root[data-bg="mediaval"] body::before{ background-image: linear-gradient(rgba(8,6,4,.3), rgba(8,6,4,.55)),    url("themes/mediaval/bg.webp"); }
+  :root[data-bg="japanese-garden"] body::before{ background-image: linear-gradient(rgba(6,10,8,.3), rgba(6,10,8,.55)), url("themes/japanese-garden/bg.webp"); }
   :root[data-bg="ocean"]   body::before{ background-image: linear-gradient(rgba(2,8,14,.2), rgba(2,8,14,.45)),   url("themes/ocean/bg.webp"); }
   :root[data-bg] header{ border-bottom-color: rgba(255,255,255,0.14); }
   :root[data-bg] .tile:not(.correct):not(.present):not(.absent){
@@ -1003,10 +1006,11 @@
 
   /* shop previews show the theme's backdrop (small thumbnails, loaded only when the shop is open) */
   .kb-preview[data-kbtheme="forest"],  .kb-preview[data-kbtheme="frost"],  .kb-preview[data-kbtheme="galaxy"],
-  .kb-preview[data-kbtheme="inferno"], .kb-preview[data-kbtheme="ocean"], .kb-preview[data-kbtheme="mediaval"]{ background-size: cover; background-position:center; }
+  .kb-preview[data-kbtheme="inferno"], .kb-preview[data-kbtheme="ocean"], .kb-preview[data-kbtheme="mediaval"], .kb-preview[data-kbtheme="japanese-garden"]{ background-size: cover; background-position:center; }
   .kb-preview[data-kbtheme="forest"]{  background-image: linear-gradient(rgba(4,10,8,.3), rgba(4,10,8,.5)),  url("themes/forest/bg-thumb.webp"); }
   .kb-preview[data-kbtheme="frost"]{   background-image: linear-gradient(rgba(4,10,16,.3), rgba(4,10,16,.5)), url("themes/frost/bg-thumb.webp"); }
   .kb-preview[data-kbtheme="galaxy"]{  background-image: linear-gradient(rgba(6,4,14,.2), rgba(6,4,14,.4)),   url("themes/galaxy/bg-thumb.webp"); }
   .kb-preview[data-kbtheme="inferno"]{ background-image: linear-gradient(rgba(10,4,2,.3), rgba(10,4,2,.5)),   url("themes/inferno/bg-thumb.webp"); }
   .kb-preview[data-kbtheme="mediaval"]{ background-image: linear-gradient(rgba(8,6,4,.2), rgba(8,6,4,.4)),    url("themes/mediaval/bg-thumb.webp"); }
+  .kb-preview[data-kbtheme="japanese-garden"]{ background-image: linear-gradient(rgba(6,10,8,.2), rgba(6,10,8,.4)), url("themes/japanese-garden/bg-thumb.webp"); }
   .kb-preview[data-kbtheme="ocean"]{   background-image: linear-gradient(rgba(2,8,14,.2), rgba(2,8,14,.4)),   url("themes/ocean/bg-thumb.webp"); }
