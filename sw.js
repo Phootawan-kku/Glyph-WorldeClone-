@@ -4,7 +4,7 @@
    - Google Fonts: stale-while-revalidate so type still renders offline after first visit.
    Bump CACHE_VERSION on each deploy that changes the shell to clear old caches. */
 
-var CACHE_VERSION = 'glyph-v10';
+var CACHE_VERSION = 'glyph-v11';
 var SHELL = [
   './',
   'index.html',

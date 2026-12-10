@@ -407,7 +407,8 @@
     { id:'forest',  name:'Forest',     type:'img', price:500, desc:'Mossy burl-wood keys lit by glowing runes.' },
     { id:'mediaval',name:'Mediaval',   type:'img', price:450, desc:'Stone keys in a torch-lit castle hall.' },
     { id:'japanese-garden', name:'Japanese Garden', type:'img', price:450, desc:'Moss stone and dark-wood keys in a cherry blossom garden.' },
-    { id:'haunted', name:'Haunted', type:'img', price:450, desc:'Glowing ghost-lit tombstone keys in a moonlit graveyard.' }
+    { id:'haunted', name:'Haunted', type:'img', price:450, desc:'Glowing ghost-lit tombstone keys in a moonlit graveyard.' },
+    { id:'candy', name:'Candy', type:'img', price:450, desc:'Glossy gumdrop keys in a sweet candy land.' }
   ];
   function themeById(id){
     for (var i=0;i<KB_THEMES.length;i++){ if (KB_THEMES[i].id === id) return KB_THEMES[i]; }
